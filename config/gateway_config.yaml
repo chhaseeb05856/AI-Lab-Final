@@ -1,0 +1,21 @@
+thresholds:
+  rule_block: 0.65
+  semantic_block: 0.70
+  hybrid_block: 0.72
+  pii_mask: 0.50
+  presidio_entity_threshold: 0.45
+
+weights:
+  pii_weight: 0.12
+  secret_weight: 0.20
+
+policy:
+  block_if_attack: true
+  mask_benign_pii: true
+
+semantic_model:
+  path: "models/semantic_detector.joblib"
+  train_data: "data/final_eval.csv"
+
+logging:
+  audit_log_path: "results/audit_log.jsonl"
